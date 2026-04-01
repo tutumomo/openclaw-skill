@@ -1,6 +1,6 @@
 # OpenClaw Agent Skill 🦞
 
-[中文文档](README_CN.md) | English
+[English](README.md) | [繁體中文](README_TW.md)
 
 A comprehensive **Agent Skill** for installing, configuring, operating, and troubleshooting [OpenClaw](https://github.com/openclaw/openclaw) — a self-hosted, multi-channel AI agent gateway. **Fully aligned with 2026.3.31 Security Standards.**
 
