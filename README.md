@@ -8,6 +8,16 @@ A comprehensive **Agent Skill** for installing, configuring, operating, and trou
 
 This version of the skill incorporates the mandatory **Skill Manifest (openclaw.plugin.json)** and **YAML Frontmatter** requirements introduced in the 2026 release cycle. 
 
+## 🏮 2026.3.31 Pitfall Checklist (Must Read)
+
+Before troubleshooting, ensure your setup passes this 5-point test:
+
+1.  **Double Manifest**: Every skill folder in `skills/` MUST have an `openclaw.plugin.json` (ID discovery) AND `SKILL.md` MUST have a `---` YAML header (Content discovery).
+2.  **Agent Skill Array**: Skills are NOT automatically granted to all agents. You MUST list the skill ID in the `agents.list[i].skills` array in `openclaw.json`.
+3.  **Strict Schema**: Avoid legacy keys like `instructions` or `folders` in the `agents.list` or `skills` scope. These trigger "Best-effort" mode, which ignores new config changes.
+4.  **Path Priority**: If `OPENCLAW_STATE_DIR` is set, the gateway ignores `~/.openclaw/openclaw.json` and uses the state directory's config instead.
+5.  **Plugin Mounting**: Local extensions (like `lossless-claw`) MUST be explicitly listed in `plugins.load.paths` to be recognized.
+
 ## Skill Structure
 
 ```

@@ -4,9 +4,14 @@ Skills are reusable instruction sets (SKILL.md files) that extend agent capabili
 
 ## Manifest Requirement (v2026.3.31+)
 
-Every skill directory **must** contain an `openclaw.plugin.json` file for the gateway to recognize it as a loadable plugin. Without this file, the directory is ignored by the scanner.
+Every skill directory **must** contain an `openclaw.plugin.json` file for the gateway to recognize it as a loadable plugin. Without this file, the directory is ignored by the scanner. This applies to both `~/.openclaw/skills` and plugin-bundled skills.
 
-## Locations and Precedence
+## The Discovery Protocol (v2026.3.31)
+
+1. **Manifest Probe**: The scanner looks for `openclaw.plugin.json` to extract the `id` and `skillKey`.
+2. **Identity Match**: The skill is registered in the global `skills.entries` registry.
+3. **Agent Assignment**: The skill is only loaded for agents that explicitly include its ID in their `skills` array.
+4. **Header Validation**: `SKILL.md` is parsed for YAML frontmatter. If missing, the skill is treated as text-only and tools are NOT extracted.
 
 1. **Bundled skills**: Shipped with the install (npm package or OpenClaw.app) — highest precedence.
 2. **Managed/local skills**: `~/.openclaw/skills` — user-installed skills.

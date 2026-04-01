@@ -39,7 +39,8 @@ openclaw config file                  # Print active config file path
 If config is invalid:
 - Gateway does not boot
 - Only diagnostic commands work (`openclaw doctor`, `openclaw logs`, `openclaw health`, `openclaw status`)
-- Run `openclaw doctor --fix` to apply repairs
+- **Best-effort mode**: If unknown keys are found (e.g., `instructions` inside an agent object), the gateway may load a snapshot of the last *valid* config instead of your current one.
+- Run `openclaw doctor --repair` to apply repairs
 
 ## Gateway Section
 
@@ -294,10 +295,13 @@ If config is invalid:
 {
   agents: {
     list: [
-      { id: "main", workspace: "~/.openclaw/workspace" },
+      { id: "main", workspace: "~/.openclaw/workspace",
+        skills: ["taiwan-finance", "ETF_TW"] // Mandatory for skill access
+      },
       { id: "work", workspace: "~/.openclaw/workspace-work",
         model: { primary: "anthropic/claude-opus-4-6" },
         tools: { profile: "coding" },
+        skills: ["stock-analysis-tw"]
       },
     ],
   },

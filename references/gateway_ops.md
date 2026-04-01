@@ -149,6 +149,29 @@ OPENCLAW_CONFIG_PATH=~/.openclaw/a.json OPENCLAW_STATE_DIR=~/.openclaw-a opencla
 OPENCLAW_CONFIG_PATH=~/.openclaw/b.json OPENCLAW_STATE_DIR=~/.openclaw-b openclaw gateway --port 19002
 ```
 
+## Configuration & Directory Hierarchy (v2026.3.31)
+
+The Gateway uses a tiered lookup system for its configuration. Understanding this is key to troubleshooting "settings not applying."
+
+### 1. State Directory (`OPENCLAW_STATE_DIR`)
+- **Default**: `~/.openclaw`
+- **Override**: Set via `OPENCLAW_STATE_DIR` (e.g., `~/.openclaw-node-asus`).
+- **Impact**: All runtime state (sessions, channel auth, database, `auth-profiles.json`) is stored here.
+
+### 2. Config File (`OPENCLAW_CONFIG_PATH`)
+- **Default**: `<STATE_DIR>/openclaw.json`
+- **Override**: Set via `OPENCLAW_CONFIG_PATH`.
+- **Precedence**:
+    1. `OPENCLAW_CONFIG_PATH` env var (Absolute authority).
+    2. `openclaw.json` inside the `OPENCLAW_STATE_DIR`.
+    3. `~/.openclaw/openclaw.json`.
+
+> [!WARNING]
+> If you start a node with `OPENCLAW_STATE_DIR=~/.openclaw-node-asus`, it will **IGNORE** your normal `~/.openclaw/openclaw.json` unless you explicitly point to it.
+
+### 3. Environment Variables (`.env`)
+- Local `.env` inside the `STATE_DIR` has the highest priority for secret resolution.
+
 ## Health Checks
 
 ### Liveness

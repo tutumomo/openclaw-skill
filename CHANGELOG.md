@@ -2,14 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2026.3.31] - 2026-04-01
+## [2026.3.31-final] - 2026-04-01
 
 ### 🚀 Added
-- **2026.3.31 Security Standard Support**: Aligned the skill with the new mandatory manifest requirement.
-- **Manifest Documentation**: Added instructions for `openclaw.plugin.json` in `references/skills.md`.
-- **YAML Frontmatter Enforcement**: Updated `SKILL.md` to use standard metadata headers.
+- **2026.3.31 Comprehensive Compatibility**: Aligned all reference files with the actual behavior of the 2026.3.31 release.
+- **Config Schema Truths**: Added mandatory `skills` array to `agents.list` in `config_reference.md`.
+- **Pitfall Checklist**: Added a 5-point "Check-before-you-deploy" list to the `README.md`.
+- **Directory Hierarchy**: Clarified `OPENCLAW_STATE_DIR` and `OPENCLAW_CONFIG_PATH` priorities in `gateway_ops.md`.
+- **Double Manifest Protocol**: Formally documented the `openclaw.plugin.json` requirement in `skills.md`.
 
 ### 🔧 Changed
+- **Renaming Standardization**: Completed the migration from `OpenClaw-Skill` to `openclaw-skill`.
 - **Folder Standardization**: Renamed root folder from `OpenClaw-Skill` to `openclaw-skill`.
 - **Skill Identification**: Updated primary skill name to `openclaw-skill`.
 - **README Overhaul**: Updated installation and structure documentation to reflect new naming and versioning.
