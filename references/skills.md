@@ -1,6 +1,10 @@
 # Skills (OpenClaw) Reference
 
-Skills are reusable instruction sets (SKILL.md files) that extend agent capabilities. They're loaded into the system prompt at runtime.
+Skills are reusable instruction sets (SKILL.md files) that extend agent capabilities. In version 2026.3.31+, skills **must** include a manifest to be discovered by the auto-scanner.
+
+## Manifest Requirement (v2026.3.31+)
+
+Every skill directory **must** contain an `openclaw.plugin.json` file for the gateway to recognize it as a loadable plugin. Without this file, the directory is ignored by the scanner.
 
 ## Locations and Precedence
 

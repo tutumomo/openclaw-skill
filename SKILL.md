@@ -1,6 +1,7 @@
 ---
-name: openclaw
-description: Comprehensive guide for installing, configuring, operating, and troubleshooting OpenClaw — a self-hosted, multi-channel AI agent gateway. Use when the user asks about OpenClaw setup, configuration, channel management (WhatsApp/Telegram/Discord/Slack/iMessage/etc.), model provider setup, Gateway operations, multi-agent routing, security hardening, troubleshooting, or any maintenance task related to their local OpenClaw installation. Also use when encountering errors from `openclaw` CLI commands or the Gateway daemon.
+name: openclaw-skill
+version: v2026.3.31
+description: 2026 最新官方指南 (已同步 2026.3.31 安全標準) - 涵蓋 Manifest 驗證、YAML 標頭、全域配置與路徑同步。
 ---
 
 # OpenClaw Maintenance Skill

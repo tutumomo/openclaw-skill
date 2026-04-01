@@ -2,25 +2,17 @@
 
 [中文文档](README_CN.md) | English
 
-A comprehensive **Agent Skill** for installing, configuring, operating, and troubleshooting [OpenClaw](https://github.com/openclaw/openclaw) — a self-hosted, multi-channel AI agent gateway.
+A comprehensive **Agent Skill** for installing, configuring, operating, and troubleshooting [OpenClaw](https://github.com/openclaw/openclaw) — a self-hosted, multi-channel AI agent gateway. **Fully aligned with 2026.3.31 Security Standards.**
 
-## What is This?
+## Current Support: v2026.3.31+
 
-This is an Agent Skill designed for AI coding assistants (like Claude with Antigravity). Once installed, the AI assistant gains deep knowledge of OpenClaw and can help you with:
-
-- 🔧 **Installation & Updates** — Install, upgrade, or migrate OpenClaw
-- ⚙️ **Configuration** — Edit `openclaw.json`, set up models, manage secrets
-- 📡 **Channel Management** — Set up WhatsApp, Telegram, Discord, Slack, iMessage, and 15+ other channels
-- 🚀 **Gateway Operations** — Start, stop, restart, health check, remote access
-- 🤖 **Multi-Agent Routing** — Configure multiple agents with isolated workspaces and sessions
-- 🔒 **Security Hardening** — Audit, lock down access, manage tokens and secrets
-- 🔍 **Troubleshooting** — Diagnose and fix common errors from CLI and Gateway
+This version of the skill incorporates the mandatory **Skill Manifest (openclaw.plugin.json)** and **YAML Frontmatter** requirements introduced in the 2026 release cycle. 
 
 ## Skill Structure
 
 ```
-OpenClaw-Skill/
-├── SKILL.md                     # Main entry (core workflows, commands, troubleshooting)
+openclaw-skill/
+├── SKILL.md                     # Main entry (core workflows, 2026.3.31 standards)
 └── references/              
     ├── architecture.md          # Gateway architecture, wire protocol, pairing, invariants
     ├── agent_runtime.md         # Agent runtime, bootstrap, agent loop, hooks, timeouts
