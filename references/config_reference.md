@@ -69,6 +69,7 @@ If config is invalid:
     controlUi: {
       enabled: true,
       basePath: "/openclaw",
+      dangerouslyDisableDeviceAuth: false, // [v2026.3.1+] MANDATORY for Standard-B security tier
     },
     remote: {                   // For mode: "remote"
       url: "ws://gateway.tailnet:18789",
@@ -185,6 +186,7 @@ If config is invalid:
   agents: {
     defaults: {
       workspace: "~/.openclaw/workspace",
+      sandbox: { mode: "non-main" },  // [v2026.3.31+] "off" | "non-main" (recommended) | "all"
       model: {
         primary: "anthropic/claude-sonnet-4-5",
         fallbacks: ["openai/gpt-5.2"],
