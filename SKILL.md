@@ -404,7 +404,12 @@ For channel routing and session keys, see [references/channel_routing.md](refere
 - **規範**：每個技能資料夾必須包含 `_meta.json`。
 - **功能**：缺少此檔案將導致管理型代理人無法讀取版本號，進而使「自動更新」與「版本比對」功能失效。
 
-### 3. 物理優先級 (Path Override)
+### 3. 指令物理化 (Instruction Physicalization)
+- **規範**：**嚴禁** 將 `instructions` 欄位寫入 `openclaw.json`。
+- **存儲**：代理人的提示詞與指令必須託管在工作區的 `AGENTS.md` 中（通常位於 `## 核心使命` 標籤下）。
+- **同步**：管理工具（如 EZ-Control）應具備讀寫 `AGENTS.md` 並在前端進行虛擬映射的能力，維持配置檔的純淨。
+
+### 4. 物理優先級 (Path Override)
 - **原則**：當同名技能同時存在於「全局」與「代理人工作區」時，系統會 **優先加載工作區版本**。
 - **注意**：這常用於開發測試，但若非刻意，請保持 `.openclaw/skills` 的唯一性，以避免 UI 出現冗餘重複項。
 
