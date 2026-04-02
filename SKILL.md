@@ -373,6 +373,38 @@ For channel routing and session keys, see [references/channel_routing.md](refere
 | `ELEVENLABS_API_KEY` | For Talk Mode TTS |
 | `ELEVENLABS_VOICE_ID` | Default voice for Talk Mode |
 | `CLAWHUB_TOKEN` | ClawHub API token for CI/automation |
-| `CLAWHUB_WORKDIR` | ClawHub working directory override |
-| `OLLAMA_API_KEY` | For Ollama embeddings provider |
+
+## 🛠️ Skill Enablement SOP (技能啟用標準程序)
+
+當您在 OpenClaw 中啟用一個新技能時，必須確保以下「三層對齊」完成，AI 才能真正感知並運用該能力：
+
+### 1. 授權層 (Authorization) - `openclaw.json`
+- **目的**：獲取網關工具呼叫權限。
+- **動作**：在 `skills.entries` 中啟用技能，並在代理人的 `skills` 陣列中加入其 ID (Slug)。
+
+### 2. 注入層 (Injection) - `AGENTS.md`
+- **目的**：將技能指令物理注入 AI 的 System Prompt。
+- **動作**：在代理人工作區的 `AGENTS.md` 中，放置 `{{skill:slug}}` 占位符。
+
+### 3. 意識層 (Awareness) - `SOUL.md`
+- **目的**：賦予 AI 角色上的載體，使其「主動」運用該技能。
+- **動作**：在 `SOUL.md` 的行為守則中，新增對該技能能力的描述與呼叫時機。
+
+---
+
+## 🔍 Common Issues & Hygiene (常見問題與系統整潔)
+
+為確保 OpenClaw v3+ 穩定運行，請務必遵守以下「物理對齊」原則：
+
+### 1. 命名一致性 (Slug-to-Folder Case Match)
+- **規範**：`openclaw.json` 中的技能 ID (Slug) 必須與 `/skills` 資料夾名稱 **完全一致**。
+- **陷阱**：大寫 `OpenClaw-Skill` 與小寫 `openclaw-skill` 在某些環境下（如 Docker, Linux）會導致路徑失效。建議一律採用 **全小寫加中劃線**。
+
+### 2. 身份完整性 (Mandatory `_meta.json`)
+- **規範**：每個技能資料夾必須包含 `_meta.json`。
+- **功能**：缺少此檔案將導致管理型代理人無法讀取版本號，進而使「自動更新」與「版本比對」功能失效。
+
+### 3. 物理優先級 (Path Override)
+- **原則**：當同名技能同時存在於「全局」與「代理人工作區」時，系統會 **優先加載工作區版本**。
+- **注意**：這常用於開發測試，但若非刻意，請保持 `.openclaw/skills` 的唯一性，以避免 UI 出現冗餘重複項。
 

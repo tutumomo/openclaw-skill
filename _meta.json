@@ -1,0 +1,9 @@
+{
+  "name": "openclaw-skill",
+  "slug": "openclaw-skill",
+  "version": "3.0.10",
+  "description": "2026 最新官方指南 (已同步 2026.3.31 安全標準)",
+  "author": "CortexReach",
+  "repo": "https://github.com/CortexReach/OpenClaw-Skill.git",
+  "type": "instruction-only"
+}
