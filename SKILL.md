@@ -8,6 +8,8 @@ description: 2026 最新官方指南 (已同步 2026.3.31 安全標準) - 涵蓋
 
 OpenClaw is a self-hosted, open-source (MIT) gateway that routes AI agents across WhatsApp, Telegram, Discord, Slack, iMessage, Signal, and 15+ other channels simultaneously. It runs on macOS, Linux, or Windows.
 
+This skill is maintained as a living operational reference. When OpenClaw ships a new config, loader, or CLI semantic, the corresponding reference file must be updated before the skill is treated as fully aligned.
+
 ## Reference Files
 
 | Reference | Coverage |

@@ -116,6 +116,8 @@ openclaw status     # Gateway status
 openclaw dashboard  # Open browser UI
 ```
 
+Treat `openclaw doctor` as the authoritative post-install verification step before assuming the installation is fully usable.
+
 Key environment variables:
 - `OPENCLAW_HOME` — home directory for internal paths
 - `OPENCLAW_STATE_DIR` — mutable state location
@@ -199,6 +201,8 @@ openclaw doctor          # Config migrations + health check
 openclaw gateway restart # Apply changes
 ```
 
+If the update changes config schema or runtime defaults, treat `doctor` output as the authoritative signal before assuming the new version is active.
+
 ## Rollback / Pinning
 
 ### Pin Global Install
@@ -228,6 +232,8 @@ To move OpenClaw to a new machine:
 2. Copy `~/.openclaw/` directory (config, state, sessions)
 3. Run `openclaw doctor` on the new machine
 4. Re-pair mobile devices and re-login channels
+
+Migration should always be verified with `openclaw status` and `openclaw health` after the first successful boot.
 
 ## Uninstall
 

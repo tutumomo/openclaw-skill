@@ -178,6 +178,8 @@ The Gateway uses a tiered lookup system for its configuration. Understanding thi
 
 Open WS → send `connect` → expect `hello-ok` response.
 
+For release-alignment troubleshooting, treat liveness as a transport check only; use `openclaw doctor` and `openclaw config validate` to verify whether a config issue or a runtime issue is the real cause.
+
 ### Readiness
 
 ```bash
@@ -194,6 +196,8 @@ openclaw gateway status --json      # JSON output for scripting
 openclaw doctor                     # Full diagnostics
 openclaw doctor --fix               # Auto-repair
 ```
+
+Use `status --deep` for runtime/system visibility and `doctor` when you need configuration-aware diagnosis.
 
 ## Operator Commands
 

@@ -105,6 +105,7 @@ If config is invalid:
 **Config hot reload** (mode: `hybrid`):
 - Hot-applies: `agents`, `models`, `routing`, `hooks`, `cron`, `session`, `messages`, `tools`, `browser`, `skills`, `audio`, `talk`, `ui`, `logging`, `identity`, `bindings`
 - Requires restart: `gateway.*`, `discovery`, `canvasHost`, `plugins`, `gateway.reload`, `gateway.remote`, `channels.*`
+- Treat transport/auth/channel topology as restart-bound when doing release alignment, even if some higher-level fields are hot-applied.
 
 **Container health probes** (built-in, always available):
 - `GET /health`, `GET /healthz` — liveness check
@@ -180,6 +181,8 @@ If config is invalid:
 ```
 
 ## Agent Defaults
+
+When agent defaults change, remember that session snapshots are built once per session build; verify routing-sensitive changes with `openclaw doctor` or `openclaw config validate` before assuming the new defaults are active.
 
 ```json5
 {

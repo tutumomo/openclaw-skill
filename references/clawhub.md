@@ -28,6 +28,7 @@ pnpm add -g clawhub
 - Skills live in `<workspace>/skills` or `~/.openclaw/skills`.
 - `clawhub --workdir <dir>` or `CLAWHUB_WORKDIR` overrides the working directory.
 - Default skills directory relative to workdir: `skills`.
+- For alignment work, remember that install/update/sync operations must preserve manifest identity and should not be treated as successful until the resulting skill directory is re-scanned or otherwise verified.
 
 ## Skill System Overview
 
@@ -98,6 +99,8 @@ clawhub sync                        # Sync all local skills
 clawhub delete <slug> --yes
 clawhub undelete <slug> --yes
 ```
+
+Use `clawhub sync --dry-run` when you want to compare local vs registry state before publishing an updated skill.
 
 ### Global Options
 

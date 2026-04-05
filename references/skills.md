@@ -6,6 +6,8 @@ Skills are reusable instruction sets (SKILL.md files) that extend agent capabili
 
 Every skill directory **must** contain an `openclaw.plugin.json` file for the gateway to recognize it as a loadable plugin. Without this file, the directory is ignored by the scanner. This applies to both `~/.openclaw/skills` and plugin-bundled skills.
 
+Treat the manifest as the authoritative identity layer for loadable skills; `SKILL.md` is the human-readable instruction surface and frontmatter is only used after the manifest probe succeeds.
+
 ## The Discovery Protocol (v2026.3.31)
 
 1. **Manifest Probe**: The scanner looks for `openclaw.plugin.json` to extract the `id` and `skillKey`.
@@ -30,6 +32,8 @@ Additional directories: `skills.load.extraDirs` in `~/.openclaw/openclaw.json` (
 Plugins can include skills via the `skills` field in their `openclaw.plugin.json` manifest. Plugin skills load/unload with `plugins.entries.<id>.enabled`.
 
 Skills that require specific config can declare `metadata.openclaw.requires.config`.
+
+When plugin-bundled skills and shared/local skills both exist, the skill registry should resolve them according to the documented precedence order rather than relying on directory presence alone.
 
 ## ClawHub (Install + Sync)
 
@@ -127,6 +131,8 @@ Skills referencing `system.run` use `nodes` → `nodes.run` → `system.run` whe
 ```
 
 Changes to `SKILL.md` files trigger automatic reload.
+
+For alignment work, treat watcher-triggered reload as a convenience layer only; authoritative skill loading still depends on manifest validity and the current session snapshot.
 
 ## Token Impact (Skills List)
 
